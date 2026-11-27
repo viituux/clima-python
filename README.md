@@ -1,52 +1,45 @@
-# 🌦️ Dashboard de Clima em Tempo Real
+# Dashboard de Clima em Tempo Real
 
-> Primeiro projeto da jornada Full Stack Python. Uma aplicação web para consultar condições meteorológicas atuais e manter um histórico de pesquisas.
+> Consulta de condições meteorológicas atuais com histórico de buscas salvo localmente. Primeiro projeto da jornada Full Stack Python do autor.
 
-![Badge em Desenvolvimento](http://img.shields.io/static/v1?label=STATUS&message=CONCLUIDO&color=GREEN&style=for-the-badge)
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white) ![Flask](https://img.shields.io/badge/Flask-API-000000?logo=flask&logoColor=white) ![SQLite](https://img.shields.io/badge/SQLite-DB-003B57?logo=sqlite&logoColor=white) ![Open-Meteo](https://img.shields.io/badge/Open--Meteo-API-2E8B57)
 
-## 💻 Sobre o Projeto
+## O que a aplicação faz
 
-Este projeto é um Dashboard de Clima desenvolvido durante meus estudos de Análise e Desenvolvimento de Sistemas. O objetivo foi aplicar conceitos fundamentais de desenvolvimento web com Python, integrando **Frontend**, **Backend**, **Banco de Dados** e **APIs Externas**.
+- Busca o clima de qualquer cidade em tempo real pela API Open-Meteo.
+- Mostra temperatura, velocidade do vento e condição climática.
+- Salva automaticamente o histórico das buscas em SQLite.
 
-A aplicação permite:
-- Buscar o clima de qualquer cidade do mundo em tempo real.
-- Visualizar temperatura, velocidade do vento e condições climáticas.
-- Salvar automaticamente o histórico de buscas em um banco de dados local.
+## Stack
 
-## 🛠️ Tecnologias Utilizadas
+- **Backend:** Python 3.12 e Flask
+- **Dados:** SQLite com SQLAlchemy (ORM)
+- **Frontend:** HTML5, Bootstrap 5 e Jinja2
+- **API externa:** Open-Meteo (Geocoding e Weather Forecast)
 
-O projeto foi desenvolvido utilizando as seguintes tecnologias:
+## Arquitetura
 
-- **Backend:** Python 3.12, Flask
-- **Banco de Dados:** SQLite, SQLAlchemy (ORM)
-- **Frontend:** HTML5, CSS3 (Bootstrap 5), Jinja2
-- **API Externa:** Open-Meteo (Geocoding e Weather Forecast)
-- **Controle de Versão:** Git e GitHub
+O projeto segue um MVC simplificado:
 
-## ⚙️ Arquitetura
+1. **Model:** tabela `Historico` definida com SQLAlchemy.
+2. **View:** templates HTML renderizados com Jinja2.
+3. **Controller:** rotas Flask em `app.py` e regra de negócio em `previcao.py`.
 
-O projeto segue o padrão **MVC (Model-View-Controller)** simplificado:
-1. **Model:** Definição da tabela `Historico` usando SQLAlchemy.
-2. **View:** Templates HTML renderizados pelo Jinja2.
-3. **Controller:** Rotas do Flask (`app.py`) e lógica de negócios (`previcao.py`).
-
-## 🚀 Como Executar o Projeto
-
-### Pré-requisitos
-Antes de começar, você precisará ter instalado em sua máquina as seguintes ferramentas:
-[Git](https://git-scm.com), [Python](https://www.python.org/). Além disso, é bom ter um editor para trabalhar com o código como [VSCode](https://code.visualstudio.com/).
-
-### Passo a passo
+## Como executar
 
 ```bash
-# Clone este repositório
-$ git clone [https://github.com/viituux/clima-python.git](https://github.com/viituux/clima-python.git)
+git clone https://github.com/viituux/clima-python.git
+cd clima-python
+pip install -r requirements.txt
+python CLIMA/app.py
+```
 
-# Acesse a pasta do projeto no terminal/cmd
-$ cd clima-python
+Acesse a aplicação no endereço local indicado pelo Flask no terminal.
 
-# Instale as dependências
-$ pip install -r requirements.txt
+---
 
-# Execute a aplicação
-$ python app.py
+## Autor
+
+**João Victor Marques de Lima da Luz** - Desenvolvedor de Software | Full Stack - Manaus, AM
+
+[Portfólio](https://joao-victor-marques-full-stack-developer-prv548ur7x.openbot.site) · [LinkedIn](https://linkedin.com/in/joao-victor-marques) · [GitHub](https://github.com/viituux) · joaomarques210103@gmail.com
